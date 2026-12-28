@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mlmove-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  "r2_buckets": [
+    {
+      "binding": "DATA",
+      "bucket_name": "mlmove-data"
+    }
+  ],
+  "triggers": {
+    "crons": ["5 0 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
