@@ -13,17 +13,12 @@ import {
   type DayEntry,
 } from "../src/generator";
 
-class FakeR2 {
+class FakeKV {
   store = new Map<string, string>();
-  async get(key: string) {
-    const value = this.store.get(key);
-    if (value === undefined) return null;
-    return {
-      json: async () => JSON.parse(value),
-      text: async () => value,
-    };
+  async get(key: string): Promise<string | null> {
+    return this.store.get(key) ?? null;
   }
-  async put(key: string, value: string) {
+  async put(key: string, value: string): Promise<void> {
     this.store.set(key, value);
   }
 }
@@ -31,7 +26,7 @@ class FakeR2 {
 const token = "test-token";
 
 function makeEnv() {
-  return { DATA: new FakeR2(), API_TOKEN: token };
+  return { DATA: new FakeKV(), API_TOKEN: token };
 }
 
 function authHeaders(t = token) {

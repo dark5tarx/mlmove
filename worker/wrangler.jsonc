@@ -3,10 +3,10 @@
   "name": "mlmove-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-28",
-  "r2_buckets": [
+  "kv_namespaces": [
     {
       "binding": "DATA",
-      "bucket_name": "mlmove-data"
+      "id": "25a331d984ef4956b3a937be98b82909"
     }
   ],
   "triggers": {

@@ -8,7 +8,7 @@ import {
 } from "./generator";
 
 export interface Env {
-  DATA: R2Bucket;
+  DATA: KVNamespace;
   API_TOKEN: string;
 }
 
@@ -51,31 +51,38 @@ export function isAuthorized(request: Request, env: Env): boolean {
   return timingSafeEqual(token, env.API_TOKEN);
 }
 
+const EMPTY_STATUS: StatusRecord = {
+  lastRunAt: null,
+  lastSuccessDate: null,
+  lastError: null,
+  updatedAt: null,
+};
+
 async function readStatus(env: Env): Promise<StatusRecord> {
-  const obj = await env.DATA.get("status.json");
-  if (!obj) {
-    return { lastRunAt: null, lastSuccessDate: null, lastError: null, updatedAt: null };
-  }
+  const raw = await env.DATA.get("status.json");
+  if (!raw) return { ...EMPTY_STATUS };
   try {
-    return (await obj.json()) as StatusRecord;
+    return JSON.parse(raw) as StatusRecord;
   } catch {
-    return { lastRunAt: null, lastSuccessDate: null, lastError: null, updatedAt: null };
+    return { ...EMPTY_STATUS };
   }
 }
 
+async function writeStatus(env: Env, status: StatusRecord): Promise<void> {
+  await env.DATA.put("status.json", JSON.stringify(status));
+}
+
 async function putDaily(env: Env, date: string, data: DayEntry[]): Promise<void> {
-  await env.DATA.put(`daily/${date}.json`, JSON.stringify(data), {
-    httpMetadata: { contentType: "application/json; charset=utf-8" },
-  });
+  await env.DATA.put(`daily/${date}.json`, JSON.stringify(data));
 }
 
 async function getOrCreateDaily(env: Env, date: string): Promise<DayEntry[]> {
   const existing = await env.DATA.get(`daily/${date}.json`);
   if (existing) {
     try {
-      return (await existing.json()) as DayEntry[];
+      return JSON.parse(existing) as DayEntry[];
     } catch {
-      // Corrupt object; fall through and regenerate.
+      // Corrupt value; fall through and regenerate.
     }
   }
   const data = generateDay(date);
@@ -157,9 +164,7 @@ export default {
         lastError: null,
         updatedAt: runAt,
       };
-      await env.DATA.put("status.json", JSON.stringify(status), {
-        httpMetadata: { contentType: "application/json; charset=utf-8" },
-      });
+      await writeStatus(env, status);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       const status: StatusRecord = {
@@ -168,9 +173,7 @@ export default {
         lastError: message,
         updatedAt: runAt,
       };
-      await env.DATA.put("status.json", JSON.stringify(status), {
-        httpMetadata: { contentType: "application/json; charset=utf-8" },
-      });
+      await writeStatus(env, status);
       throw err;
     }
   },

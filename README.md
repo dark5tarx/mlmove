@@ -4,7 +4,7 @@ Daily dummy JSON data, generated on Cloudflare, pulled by an Android app and sav
 
 ## Structure
 
-- `worker/` — Cloudflare Worker + R2. Cron generates `daily/YYYY-MM-DD.json` at 00:05 UTC.
+- `worker/` — Cloudflare Worker + Workers KV. Cron generates `daily/YYYY-MM-DD.json` at 00:05 UTC.
 - `android/` — Kotlin + Compose app. Fetches `/daily/latest`, saves `Download/MLmove/MLmove-YYYY-MM-DD.json`, sends success/error notifications.
 - `.github/workflows/android.yml` — builds debug APK artifact on GitHub Actions.
 
@@ -45,10 +45,11 @@ Test with: `curl -H "Authorization: Bearer <token>" http://localhost:8787/daily/
 
 ```bash
 cd worker
-npx wrangler r2 bucket create mlmove-data
 npx wrangler secret put API_TOKEN
 npm run deploy
 ```
+
+KV namespace `mlmove-data` is bound as `DATA` in `wrangler.jsonc`.
 
 ## Android
 

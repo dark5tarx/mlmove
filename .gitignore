@@ -16,6 +16,9 @@ android/*.jks
 android/.idea/
 *.iml
 
+# Local editor/agent config
+.opencode/
+
 # OS
 .DS_Store
 Thumbs.db
