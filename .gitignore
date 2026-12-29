@@ -1,6 +1,7 @@
 # Node / Worker
 node_modules/
 worker/.dev.vars
+worker/.prod-token
 worker/.wrangler/
 worker/dist/
 *.log
