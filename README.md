@@ -58,4 +58,4 @@ Enter the Worker URL and token in the app Settings, tap Save, then Sync now.
 - Saves to `Download/MLmove/`.
 - Daily WorkManager run at ~00:10 UTC + catch-up on app open.
 - Notifications: `sync_ok` (low), `sync_error` (high).
-- APK: push to `main` or run the `Android APK` workflow manually; download `mlmove-debug-apk` artifact.
+- APK: push to `main` or run the `Android APK` workflow manually. Build attaches `mlmove-debug.apk` to a GitHub Release (`android-build-<run>`) and uploads the `mlmove-debug-apk` artifact.
