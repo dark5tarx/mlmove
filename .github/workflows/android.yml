@@ -46,10 +46,13 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: Stage APK as mlmove.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/mlmove.apk
+
       - uses: actions/upload-artifact@v7
         with:
-          name: mlmove-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: mlmove-apk
+          path: android/app/build/outputs/apk/debug/mlmove.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -58,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="android-build-${GITHUB_RUN_NUMBER}"
-          ASSET="app/build/outputs/apk/debug/app-debug.apk#mlmove-debug.apk"
+          ASSET="app/build/outputs/apk/debug/mlmove.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
           else

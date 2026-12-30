@@ -66,7 +66,7 @@ object SyncScheduler {
 
         val config = AppConfig(appContext)
         val lastDate = config.lastDate()
-        if (lastDate == today && JsonSaver.exists(appContext, today)) return
+        if (lastDate == today && JsonSaver.exists(appContext, today, config.saveTreeUri())) return
 
         runNow(appContext)
     }

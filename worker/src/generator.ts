@@ -11,7 +11,7 @@ export interface YearDay extends DayEntry {
 export const DAY_MS = 86_400_000;
 export const HOUR_MS = 3_600_000;
 export const MIN_COUNT = 5_000;
-export const MAX_COUNT = 15_000;
+export const MAX_COUNT = 9_000;
 export const BONUS_CHANCE = 0.15;
 export const BONUS_MIN = 5_000;
 export const BONUS_MAX = 10_000;
@@ -68,7 +68,7 @@ export function generateDay(date: string): DayEntry[] {
     throw new Error(`Invalid date: ${date}`);
   }
 
-  const rng = mulberry32(hashSeed(`mlmove:v1:${date}`));
+  const rng = mulberry32(hashSeed(`mlmove:v2:${date}`));
   const startOfDay = dayStartUtc(date);
 
   const base = randomInt(rng, MIN_COUNT, MAX_COUNT);

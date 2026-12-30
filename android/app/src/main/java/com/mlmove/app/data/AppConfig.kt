@@ -26,6 +26,23 @@ class AppConfig(context: Context) {
             .apply()
     }
 
+    fun saveTreeUri(): String? = prefs.getString(KEY_SAVE_TREE_URI, null)
+
+    fun saveFolderLabel(): String =
+        prefs.getString(KEY_SAVE_FOLDER_LABEL, null)?.takeIf { it.isNotBlank() }
+            ?: DEFAULT_FOLDER_LABEL
+
+    fun setSaveFolder(uri: String?, label: String) {
+        val editor = prefs.edit()
+        if (uri == null) {
+            editor.remove(KEY_SAVE_TREE_URI)
+        } else {
+            editor.putString(KEY_SAVE_TREE_URI, uri)
+        }
+        editor.putString(KEY_SAVE_FOLDER_LABEL, label)
+        editor.apply()
+    }
+
     fun lastSyncAt(): Long? = prefs.getLong(KEY_LAST_SYNC_AT, -1L).takeIf { it > 0 }
 
     fun lastDate(): String? = prefs.getString(KEY_LAST_DATE, null)
@@ -53,15 +70,19 @@ class AppConfig(context: Context) {
             .apply()
     }
 
-    private companion object {
-        const val PREFS_NAME = "mlmove_prefs"
-        const val KEY_BASE_URL = "base_url"
-        const val KEY_TOKEN = "token"
-        const val KEY_NOTIFICATIONS = "notifications_enabled"
-        const val KEY_LAST_SYNC_AT = "last_sync_at"
-        const val KEY_LAST_DATE = "last_date"
-        const val KEY_LAST_ERROR = "last_error"
-        const val KEY_LAST_PATH = "last_path"
-        const val KEY_LAST_COUNT = "last_count"
+    companion object {
+        const val DEFAULT_FOLDER_LABEL = "Download/MLmove"
+
+        private const val PREFS_NAME = "mlmove_prefs"
+        private const val KEY_BASE_URL = "base_url"
+        private const val KEY_TOKEN = "token"
+        private const val KEY_NOTIFICATIONS = "notifications_enabled"
+        private const val KEY_LAST_SYNC_AT = "last_sync_at"
+        private const val KEY_LAST_DATE = "last_date"
+        private const val KEY_LAST_ERROR = "last_error"
+        private const val KEY_LAST_PATH = "last_path"
+        private const val KEY_LAST_COUNT = "last_count"
+        private const val KEY_SAVE_TREE_URI = "save_tree_uri"
+        private const val KEY_SAVE_FOLDER_LABEL = "save_folder_label"
     }
 }

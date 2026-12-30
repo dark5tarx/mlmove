@@ -30,7 +30,12 @@ object SyncRunner {
 
         try {
             val result = ApiClient(settings.baseUrl, settings.token).fetchLatest()
-            val path = JsonSaver.save(appContext, result.date, result.body)
+            val path = JsonSaver.save(
+                context = appContext,
+                date = result.date,
+                body = result.body,
+                treeUriString = config.saveTreeUri(),
+            )
             config.recordSuccess(result.date, path, result.count)
             Notifier(appContext).notifySuccess(
                 date = result.date,

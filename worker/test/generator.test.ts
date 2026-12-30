@@ -70,11 +70,11 @@ describe("generateDay", () => {
     expect(isValidDate("2025-02-29")).toBe(false);
   });
 
-  it("year total lands near 4M", () => {
+  it("year total lands near 3M", () => {
     const summary = summarizeYear(generateYear(2026));
     expect(summary.days).toHaveLength(365);
-    expect(summary.totalPoints).toBeGreaterThan(3_900_000);
-    expect(summary.totalPoints).toBeLessThan(4_200_000);
+    expect(summary.totalPoints).toBeGreaterThan(2_850_000);
+    expect(summary.totalPoints).toBeLessThan(3_100_000);
   });
 });
 
@@ -110,7 +110,7 @@ describe("worker routes", () => {
     const yearBody = (await yearRes.json()) as { year: number; totalPoints: number; days: unknown[] };
     expect(yearBody.year).toBe(2026);
     expect(yearBody.days).toHaveLength(365);
-    expect(yearBody.totalPoints).toBeGreaterThan(3_900_000);
+    expect(yearBody.totalPoints).toBeGreaterThan(2_850_000);
 
     const statusRes = await call("/status", env);
     expect(await statusRes.json()).toEqual({
